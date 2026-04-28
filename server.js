@@ -9,8 +9,10 @@ app.get('/hello', (req, res) => {
   res.status(200).json({ greeting: 'world' });
 });
 
-app.listen(PORT, () => {
-  process.stdout.write(`Server running on port ${PORT}\n`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    process.stdout.write(`Server running on port ${PORT}\n`);
+  });
+}
 
 module.exports = app;
